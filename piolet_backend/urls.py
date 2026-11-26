@@ -1,5 +1,5 @@
 """
-URL configuration for piolet_backend project.
+URL configuration for exam_backend project.
 
 The `urlpatterns` list routes URLs to views. For more information please see:
     https://docs.djangoproject.com/en/6.1/topics/http/urls/
@@ -16,21 +16,30 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-#signup
-from accounts.views import TutorSignupView
-#token
-from rest_framework.authtoken.views import ObtainAuthToken
 
-from accounts.views import TutorProfilerRetrieveUpdateView
+from accounts.views import FacultySignUpView,FacultyProfileRetrieveUpdateView
+
+from assesment_management.views import AssessmentListCreateView,AssessmentRetrieveUpdateDeleteView
+
+from question_management.views import QuestionCreateView,QuestionRetrieveUpdateDeleteView
+
+from rest_framework.authtoken.views import ObtainAuthToken
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    #signup
-    path("tutor/signup/",TutorSignupView.as_view()),
 
-    path("tutor/profile/",TutorProfilerRetrieveUpdateView.as_view()),
+    #accounts
+    path('faculty/signup/',FacultySignUpView.as_view()),
+    path('token/',ObtainAuthToken.as_view()),
+    path('faculty/profile/',FacultyProfileRetrieveUpdateView.as_view()),
+
+    #assessments
+    path('assessments/',AssessmentListCreateView.as_view()),
+    path('assessments/<int:pk>/',AssessmentRetrieveUpdateDeleteView.as_view()),
+
+    #questions
+    path('assessment/<int:pk>/questions/',QuestionCreateView.as_view()),
+    path('question/<int:pk>/',QuestionRetrieveUpdateDeleteView.as_view()),
 
 
-    #token
-    path("token/",ObtainAuthToken.as_view()),
 ]
