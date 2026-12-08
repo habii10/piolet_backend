@@ -23,6 +23,10 @@ from assesment_management.views import AssessmentListCreateView,AssessmentRetrie
 
 from question_management.views import QuestionCreateView,QuestionRetrieveUpdateDeleteView
 
+from submission_management.views import SubmissionListCreateView
+from answer_management.views import AnswerListCreateView,AnswerEvaluationView
+from submission_management.views import SubmitSubmissionView
+
 from rest_framework.authtoken.views import ObtainAuthToken
 
 urlpatterns = [
@@ -40,6 +44,17 @@ urlpatterns = [
     #questions
     path('assessment/<int:pk>/questions/',QuestionCreateView.as_view()),
     path('question/<int:pk>/',QuestionRetrieveUpdateDeleteView.as_view()),
+
+     #submission
+
+    path('assesment/<int:pk>/submission/',SubmissionListCreateView.as_view()),
+
+    #answer
+    path('submission/<int:submission_id>/question/<int:question_id>/answer/',AnswerListCreateView.as_view()),
+
+     path('answer/<int:pk>/evaluate/',AnswerEvaluationView.as_view()),
+
+    path('submission/<int:pk>/submit/',SubmitSubmissionView.as_view())
 
 
 ]
