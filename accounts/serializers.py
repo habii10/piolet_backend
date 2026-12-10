@@ -1,19 +1,35 @@
 from rest_framework import serializers
+from accounts.models import User,FacultyProfile,StudentProfile
 
-from accounts.models import User,FacultyProfile
+class TrainerSerializer(serializers.ModelSerializer):
+  class Meta:
+    model=User
+    fields=['id','username','password','email','phone','role']
+    read_only_fields=['id','role']
 
-class FacultySerializer(serializers.ModelSerializer):
-    class Meta:
-        model = User
-        fields = ["id","username","email","password","phone","role"]
-        read_only_fields = ["id","role"]
-        
-    def create(self, validated_data):
-        return User.objects.create_user(**validated_data,role="faculty")
-    
-    
+  def create(self,validated_data):
+    return User.objects.create_user(**validated_data,role='trainer')
+
+
 class FacultyProfileSerializer(serializers.ModelSerializer):
-    class Meta:
-        model=FacultyProfile
-        fields="__all__"
-        read_only_fields=["id","user","created_at","updated_at"]
+  class Meta:
+    model=FacultyProfile
+    fields="__all__"
+    read_only_fields=['id','user','created_at','updated_at']
+
+
+class StudentSerializer(serializers.ModelSerializer):
+  class Meta:
+    model=User
+    fields=['id','username','password','email','phone','role']
+    read_only_fields=['id','role']
+
+  def create(self,validated_data):
+    return User.objects.create_user(**validated_data,role='student')
+    
+
+class StudentProfileSerializer(serializers.ModelSerializer):
+  class Meta:
+    model=StudentProfile
+    fields="__all__"
+    read_only_fields=['id','user','created_at','updated_at']
